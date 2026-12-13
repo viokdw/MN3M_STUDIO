@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MN3M STUDIO | MN3M PHOTOGRAPHER — نظام الحجز والباقات</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&amp;family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            burgundy: {
+              950: '#0e0204',
+              900: '#190407',
+              800: '#2b080e',
+              700: '#3f0c15',
+              600: '#59121e',
+            },
+            royal: {
+              200: '#faecc2',
+              300: '#f3d982',
+              400: '#e5c158',
+              500: '#d4af37',
+              600: '#b38d22',
+              700: '#8a6912',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top center, #3b0b13 0%, #1b0408 48%, #0c0103 100%);
+      color: #fdf8f0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #fbf0c9 0%, #d4af37 48%, #9e7814 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-brush-line {
+      height: 4px;
+      background: linear-gradient(90deg, transparent 0%, #b38d22 20%, #f3d982 50%, #b38d22 80%, transparent 100%);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.65);
+      border-radius: 9999px;
+    }
+
+    .luxury-card {
+      background: linear-gradient(165deg, rgba(43, 8, 14, 0.88) 0%, rgba(20, 4, 7, 0.94) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(12px);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .luxury-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(243, 217, 130, 0.75);
+      box-shadow: 0 22px 48px rgba(212, 175, 55, 0.16);
+    }
+
+    .luxury-card.selected-pkg {
+      border: 2px solid #f3d982;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.22), 0 24px 50px rgba(212, 175, 55, 0.2);
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #f3d982 0%, #d4af37 55%, #b38d22 100%);
+      color: #190407;
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .gold-btn:hover:not(:disabled) {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.38);
+    }
+
+    .gold-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #140306;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #6b4e11;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d4af37;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Cairo, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.-top-32{top:-8rem}.bottom-0{bottom:0px}.left-1\/2{left:50%}.right-0{right:0px}.-top-3\.5{top:-0.875rem}.left-6{left:1.5rem}.-z-10{z-index:-10}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-5{margin-top:1.25rem;margin-bottom:1.25rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mt-0\.5{margin-top:0.125rem}.mt-2{margin-top:0.5rem}.mt-6{margin-top:1.5rem}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-8{margin-bottom:2rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-12{margin-top:3rem}.mr-1{margin-right:0.25rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-7{height:1.75rem}.h-96{height:24rem}.h-\[520px\]{height:520px}.h-5{height:1.25rem}.h-9{height:2.25rem}.h-4{height:1rem}.max-h-72{max-height:18rem}.max-h-\[92vh\]{max-height:92vh}.w-36{width:9rem}.w-56{width:14rem}.w-7{width:1.75rem}.w-96{width:24rem}.w-\[520px\]{width:520px}.w-5{width:1.25rem}.w-9{width:2.25rem}.w-full{width:100%}.w-4{width:1rem}.max-w-2xl{max-width:42rem}.max-w-5xl{max-width:64rem}.max-w-7xl{max-width:80rem}.max-w-6xl{max-width:72rem}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes spin{to{transform:rotate(360deg)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.resize-none{resize:none}.scroll-mt-6{scroll-margin-top:1.5rem}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-6{gap:1.5rem}.gap-4{gap:1rem}.gap-8{gap:2rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-14 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(3.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(3.5rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded{border-radius:0.25rem}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-none{border-style:none}.border-royal-400\/50{border-color:rgb(229 193 88 / 0.5)}.border-royal-500\/20{border-color:rgb(212 175 55 / 0.2)}.border-royal-500\/25{border-color:rgb(212 175 55 / 0.25)}.border-royal-500\/35{border-color:rgb(212 175 55 / 0.35)}.border-royal-500\/40{border-color:rgb(212 175 55 / 0.4)}.border-emerald-500\/40{border-color:rgb(16 185 129 / 0.4)}.border-rose-500\/40{border-color:rgb(244 63 94 / 0.4)}.border-royal-400{--tw-border-opacity:1;border-color:rgb(229 193 88 / var(--tw-border-opacity, 1))}.border-royal-500{--tw-border-opacity:1;border-color:rgb(212 175 55 / var(--tw-border-opacity, 1))}.border-royal-500\/15{border-color:rgb(212 175 55 / 0.15)}.border-royal-500\/30{border-color:rgb(212 175 55 / 0.3)}.border-royal-500\/45{border-color:rgb(212 175 55 / 0.45)}.border-royal-500\/60{border-color:rgb(212 175 55 / 0.6)}.border-royal-400\/70{border-color:rgb(229 193 88 / 0.7)}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.bg-burgundy-600\/20{background-color:rgb(89 18 30 / 0.2)}.bg-burgundy-800\/70{background-color:rgb(43 8 14 / 0.7)}.bg-burgundy-800\/80{background-color:rgb(43 8 14 / 0.8)}.bg-burgundy-950\/75{background-color:rgb(14 2 4 / 0.75)}.bg-royal-500\/10{background-color:rgb(212 175 55 / 0.1)}.bg-royal-500\/15{background-color:rgb(212 175 55 / 0.15)}.bg-royal-500\/20{background-color:rgb(212 175 55 / 0.2)}.bg-black\/85{background-color:rgb(0 0 0 / 0.85)}.bg-burgundy-800{--tw-bg-opacity:1;background-color:rgb(43 8 14 / var(--tw-bg-opacity, 1))}.bg-burgundy-800\/90{background-color:rgb(43 8 14 / 0.9)}.bg-burgundy-900{--tw-bg-opacity:1;background-color:rgb(25 4 7 / var(--tw-bg-opacity, 1))}.bg-burgundy-950{--tw-bg-opacity:1;background-color:rgb(14 2 4 / var(--tw-bg-opacity, 1))}.bg-burgundy-950\/80{background-color:rgb(14 2 4 / 0.8)}.bg-burgundy-950\/90{background-color:rgb(14 2 4 / 0.9)}.bg-burgundy-950\/95{background-color:rgb(14 2 4 / 0.95)}.bg-emerald-950\/50{background-color:rgb(2 44 34 / 0.5)}.bg-rose-950\/80{background-color:rgb(76 5 25 / 0.8)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-950\/80{background-color:rgb(2 44 34 / 0.8)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-l{background-image:linear-gradient(to left, var(--tw-gradient-stops))}.from-burgundy-950\/95{--tw-gradient-from:rgb(14 2 4 / 0.95) var(--tw-gradient-from-position);--tw-gradient-to:rgb(14 2 4 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-burgundy-800\/90{--tw-gradient-from:rgb(43 8 14 / 0.9) var(--tw-gradient-from-position);--tw-gradient-to:rgb(43 8 14 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-600{--tw-gradient-from:#059669 var(--tw-gradient-from-position);--tw-gradient-to:rgb(5 150 105 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-royal-500\/20{--tw-gradient-from:rgb(212 175 55 / 0.2) var(--tw-gradient-from-position);--tw-gradient-to:rgb(212 175 55 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-burgundy-900\/75{--tw-gradient-to:rgb(25 4 7 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(25 4 7 / 0.75) var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-burgundy-900\/95{--tw-gradient-to:rgb(25 4 7 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(25 4 7 / 0.95) var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.to-burgundy-950{--tw-gradient-to:#0e0204 var(--tw-gradient-to-position)}.to-emerald-500{--tw-gradient-to:#10b981 var(--tw-gradient-to-position)}.to-royal-500\/5{--tw-gradient-to:rgb(212 175 55 / 0.05) var(--tw-gradient-to-position)}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-3{padding:0.75rem}.p-5{padding:1.25rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-8{padding-bottom:2rem}.pt-10{padding-top:2.5rem}.pb-2\.5{padding-bottom:0.625rem}.pb-3{padding-bottom:0.75rem}.pb-3\.5{padding-bottom:0.875rem}.pr-1{padding-right:0.25rem}.pr-2{padding-right:0.5rem}.pt-1{padding-top:0.25rem}.pb-1{padding-bottom:0.25rem}.pt-2{padding-top:0.5rem}.text-left{text-align:left}.text-center{text-align:center}.font-serif{font-family:Playfair Display, serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-5xl{font-size:3rem;line-height:1}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.tracking-\[0\.42em\]{letter-spacing:0.42em}.tracking-widest{letter-spacing:0.1em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-100\/75{color:rgb(254 243 199 / 0.75)}.text-amber-100\/80{color:rgb(254 243 199 / 0.8)}.text-amber-50\/95{color:rgb(255 251 235 / 0.95)}.text-royal-200{--tw-text-opacity:1;color:rgb(250 236 194 / var(--tw-text-opacity, 1))}.text-royal-300{--tw-text-opacity:1;color:rgb(243 217 130 / var(--tw-text-opacity, 1))}.text-royal-400{--tw-text-opacity:1;color:rgb(229 193 88 / var(--tw-text-opacity, 1))}.text-amber-100{--tw-text-opacity:1;color:rgb(254 243 199 / var(--tw-text-opacity, 1))}.text-amber-100\/85{color:rgb(254 243 199 / 0.85)}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-amber-200\/25{color:rgb(253 230 138 / 0.25)}.text-amber-200\/45{color:rgb(253 230 138 / 0.45)}.text-amber-200\/60{color:rgb(253 230 138 / 0.6)}.text-amber-200\/70{color:rgb(253 230 138 / 0.7)}.text-amber-200\/80{color:rgb(253 230 138 / 0.8)}.text-amber-50{--tw-text-opacity:1;color:rgb(255 251 235 / var(--tw-text-opacity, 1))}.text-emerald-100{--tw-text-opacity:1;color:rgb(209 250 229 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.placeholder-amber-200\/35::placeholder{color:rgb(253 230 138 / 0.35)}.accent-amber-400{accent-color:#fbbf24}.opacity-25{opacity:0.25}.opacity-75{opacity:0.75}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-emerald-600\/25{--tw-shadow-color:rgb(5 150 105 / 0.25);--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-500\/25{--tw-shadow-color:rgb(16 185 129 / 0.25);--tw-shadow:var(--tw-shadow-colored)}.blur-3xl{--tw-blur:blur(64px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.selection\:bg-royal-500 *::selection{--tw-bg-opacity:1;background-color:rgb(212 175 55 / var(--tw-bg-opacity, 1))}.selection\:text-burgundy-950 *::selection{--tw-text-opacity:1;color:rgb(14 2 4 / var(--tw-text-opacity, 1))}.selection\:bg-royal-500::selection{--tw-bg-opacity:1;background-color:rgb(212 175 55 / var(--tw-bg-opacity, 1))}.selection\:text-burgundy-950::selection{--tw-text-opacity:1;color:rgb(14 2 4 / var(--tw-text-opacity, 1))}.last\:border-none:last-child{border-style:none}.hover\:border-royal-300:hover{--tw-border-opacity:1;border-color:rgb(243 217 130 / var(--tw-border-opacity, 1))}.hover\:bg-burgundy-800:hover{--tw-bg-opacity:1;background-color:rgb(43 8 14 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-900:hover{--tw-bg-opacity:1;background-color:rgb(136 19 55 / var(--tw-bg-opacity, 1))}.hover\:bg-royal-500\/15:hover{background-color:rgb(212 175 55 / 0.15)}.hover\:from-emerald-500:hover{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgb(16 185 129 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-emerald-400:hover{--tw-gradient-to:#34d399 var(--tw-gradient-to-position)}.hover\:text-royal-200:hover{--tw-text-opacity:1;color:rgb(250 236 194 / var(--tw-text-opacity, 1))}.hover\:text-royal-400\/70:hover{color:rgb(229 193 88 / 0.7)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-royal-300:focus{--tw-border-opacity:1;border-color:rgb(243 217 130 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-royal-400\/25:focus{--tw-ring-color:rgb(229 193 88 / 0.25)}@media (min-width: 640px){.sm\:w-72{width:18rem}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:gap-4{gap:1rem}.sm\:p-8{padding:2rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-6xl{font-size:3.75rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:text-7xl{font-size:4.5rem;line-height:1}.md\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:gap-8{gap:2rem}.lg\:p-10{padding:2.5rem}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style></head>
+<body class="selection:bg-royal-500 selection:text-burgundy-950">
+
+  <!-- Ambient Decorative Light -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+    <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[520px] h-[520px] rounded-full bg-royal-500/10 blur-3xl"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-burgundy-600/20 blur-3xl"></div>
+  </div>
+
+  <!-- Top Luxury Brand Header -->
+  <header class="relative border-b border-royal-500/20 bg-gradient-to-b from-burgundy-950/95 via-burgundy-900/75 to-transparent pt-10 pb-8 px-4 text-center">
+    <div class="max-w-5xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-royal-500/35 bg-burgundy-800/70 text-royal-300 text-xs font-bold mb-4">
+        <span>✦</span>
+        <span>MN3M STUDIO — المنصورة وجميع المحافظات</span>
+        <span>✦</span>
+      </div>
+
+      <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-widest gold-gradient-text leading-none">
+        MN3M
+      </h1>
+      <div class="font-serif text-sm sm:text-base md:text-lg tracking-[0.42em] text-royal-300 font-semibold mt-2 uppercase">
+        PHOTOGRAPHER
+      </div>
+
+      <div class="gold-brush-line w-56 sm:w-72 mx-auto my-5"></div>
+
+      <p class="max-w-2xl mx-auto text-sm sm:text-base text-amber-100/80 leading-relaxed">
+        نوثّق أجمل لحظات العمر بلمسة سينمائية فاخرة وأعلى معايير الجودة والطباعة. اختر باقتك المناسبة أو صمّم باقتك الخاصة وأكّد حجزك الآن.
+      </p>
+
+      <!-- Quick Navigation Pills -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-sm font-bold">
+        <a href="#vip-section" class="px-4 py-2 rounded-full bg-burgundy-800/80 border border-royal-500/35 text-royal-200 hover:border-royal-300 transition">باقات VIP</a>
+        <a href="#packages-section" class="px-4 py-2 rounded-full bg-burgundy-800/80 border border-royal-500/35 text-royal-200 hover:border-royal-300 transition">باقات الزفاف والخطوبة</a>
+        <a href="#addons-section" class="px-4 py-2 rounded-full bg-burgundy-800/80 border border-royal-500/35 text-royal-200 hover:border-royal-300 transition">الخدمات الفردية</a>
+        <a href="#agreement-section" class="px-4 py-2 rounded-full bg-burgundy-800/80 border border-royal-500/35 text-royal-200 hover:border-royal-300 transition">اتفاقية الحجز</a>
+        <a href="#booking-section" class="px-5 py-2 rounded-full gold-btn font-extrabold shadow-md">احجز موعدك الآن</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
+
+    <!-- Section 1: VIP Packages -->
+    <section id="vip-section" class="space-y-6 scroll-mt-6">
+      <div class="text-center space-y-1.5">
+        <span class="text-xs font-extrabold tracking-widest text-royal-400 uppercase">ELITE COLLECTION</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-royal-300">باقات كبار الزوار (VIP Packages)</h2>
+        <div class="gold-brush-line w-36 mx-auto mt-2"></div>
+      </div>
+
+      <div id="vipPackagesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <div data-pkg-card="vip-gold" class="luxury-card rounded-3xl p-6 sm:p-7 relative flex flex-col justify-between ">
+          <span class="absolute -top-3.5 left-6 px-3.5 py-1 rounded-full gold-btn text-xs font-black shadow-lg">الأكثر فخامة ★ VIP GOLD</span>
+
+          <div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-royal-300 text-center tracking-wide mb-4 mt-1">
+              VIP GOLD
+            </h3>
+
+            <ul dir="ltr" class="text-left mb-6">
+              
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Wedding Session</span>
+              <span class="text-xs font-bold text-royal-300">(By Mn3m)</span>
+            </li>
+          
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Party Covering</span>
+              <span class="text-xs font-bold text-royal-300">(By Mn3m)</span>
+            </li>
+          
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Preparation</span>
+              <span class="text-xs font-bold text-royal-300">(By Mn3m)</span>
+            </li>
+          
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Videographer</span>
+              <span class="text-xs font-bold text-royal-300">(By Camera)</span>
+            </li>
+          
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Full Day</span>
+              <span class="text-xs font-bold text-royal-300">(Session - Party - Preparation)</span>
+            </li>
+          <li class="pt-2 pb-1 text-[11px] font-extrabold tracking-widest text-royal-400 uppercase border-none">PRINT &amp; DELIVERY</li>
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Album 40×60</span>
+              
+            </li>
+          
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Wall Frame 50×70</span>
+              
+            </li>
+          
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Flash Memory</span>
+              
+            </li>
+          
+            </ul>
+          </div>
+
+          <div class="space-y-3">
+            <div class="rounded-full border border-royal-400/70 bg-gradient-to-l from-royal-500/20 to-royal-500/5 py-2 px-4 text-center">
+              <span class="text-2xl font-black text-royal-300">15,000</span>
+              <span class="text-xs font-bold text-amber-100/80 mr-1">جنيه</span>
+            </div>
+
+            <button type="button" onclick="chooseMainPackage('vip-gold')" class="w-full py-3 px-4 rounded-xl font-black text-sm cursor-pointer transition gold-btn">
+              اختر باقة VIP GOLD
+            </button>
+          </div>
+        </div>
+      
+        <div data-pkg-card="vip-silver" class="luxury-card rounded-3xl p-6 sm:p-7 relative flex flex-col justify-between ">
+          <span class="absolute -top-3.5 left-6 px-3.5 py-1 rounded-full gold-btn text-xs font-black shadow-lg">مميزة ★ VIP SILVER</span>
+
+          <div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-royal-300 text-center tracking-wide mb-4 mt-1">
+              VIP SILVER
+            </h3>
+
+            <ul dir="ltr" class="text-left mb-6">
+              
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Wedding Session</span>
+              <span class="text-xs font-bold text-royal-300">(By Mn3m)</span>
+            </li>
+          
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Party Covering</span>
+              <span class="text-xs font-bold text-royal-300">(By Mn3m)</span>
+            </li>
+          
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Media Coverage</span>
+              <span class="text-xs font-bold text-royal-300">(By iPhone)</span>
+            </li>
+          
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Full Day</span>
+              <span class="text-xs font-bold text-royal-300">(Session - Party - Preparation)</span>
+            </li>
+          <li class="pt-2 pb-1 text-[11px] font-extrabold tracking-widest text-royal-400 uppercase border-none">PRINT &amp; DELIVERY</li>
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Album 40×60</span>
+              
+            </li>
+          
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Wall Frame 50×70</span>
+              
+            </li>
+          
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Flash Memory</span>
+              
+            </li>
+          
+            </ul>
+          </div>
+
+          <div class="space-y-3">
+            <div class="rounded-full border border-royal-400/70 bg-gradient-to-l from-royal-500/20 to-royal-500/5 py-2 px-4 text-center">
+              <span class="text-2xl font-black text-royal-300">12,000</span>
+              <span class="text-xs font-bold text-amber-100/80 mr-1">جنيه</span>
+            </div>
+
+            <button type="button" onclick="chooseMainPackage('vip-silver')" class="w-full py-3 px-4 rounded-xl font-black text-sm cursor-pointer transition gold-btn">
+              اختر باقة VIP SILVER
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Wedding & Engagement Packages -->
+    <section id="packages-section" class="space-y-6 scroll-mt-6">
+      <div class="text-center space-y-1.5">
+        <span class="text-xs font-extrabold tracking-widest text-royal-400 uppercase">SIGNATURE PACKAGES</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-royal-300">باقات الزفاف والخطوبة وكتب الكتاب</h2>
+        <div class="gold-brush-line w-36 mx-auto mt-2"></div>
+      </div>
+
+      <div id="standardPackagesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <div data-pkg-card="full-day" class="luxury-card rounded-3xl p-6 sm:p-7 relative flex flex-col justify-between ">
+          
+
+          <div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-royal-300 text-center tracking-wide mb-4 ">
+              FULL DAY
+            </h3>
+
+            <ul dir="ltr" class="text-left mb-6">
+              
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Preparation</span>
+              <span class="text-xs font-bold text-royal-300">(By Mn3m)</span>
+            </li>
+          
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Wedding Session</span>
+              <span class="text-xs font-bold text-royal-300">(By Mn3m)</span>
+            </li>
+          
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Party Covering</span>
+              <span class="text-xs font-bold text-royal-300">(By Team)</span>
+            </li>
+          
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Album 30×45</span>
+              
+            </li>
+          
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Wall Frame 50×70</span>
+              
+            </li>
+          
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Flash Memory</span>
+              
+            </li>
+          
+            </ul>
+          </div>
+
+          <div class="space-y-3">
+            <div class="rounded-full border border-royal-400/70 bg-gradient-to-l from-royal-500/20 to-royal-500/5 py-2 px-4 text-center">
+              <span class="text-2xl font-black text-royal-300">9,000</span>
+              <span class="text-xs font-bold text-amber-100/80 mr-1">جنيه</span>
+            </div>
+
+            <button type="button" onclick="chooseMainPackage('full-day')" class="w-full py-3 px-4 rounded-xl font-black text-sm cursor-pointer transition gold-btn">
+              اختر باقة FULL DAY
+            </button>
+          </div>
+        </div>
+      
+        <div data-pkg-card="package-2" class="luxury-card rounded-3xl p-6 sm:p-7 relative flex flex-col justify-between ">
+          
+
+          <div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-royal-300 text-center tracking-wide mb-4 ">
+              PACKAGE 2
+            </h3>
+
+            <ul dir="ltr" class="text-left mb-6">
+              
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Wedding Session</span>
+              <span class="text-xs font-bold text-royal-300">(By Mn3m)</span>
+            </li>
+          
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Party Covering</span>
+              <span class="text-xs font-bold text-royal-300">(By Team)</span>
+            </li>
+          
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Album 30×45</span>
+              
+            </li>
+          
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Wall Frame 50×70</span>
+              
+            </li>
+          
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Flash Memory</span>
+              
+            </li>
+          
+            </ul>
+          </div>
+
+          <div class="space-y-3">
+            <div class="rounded-full border border-royal-400/70 bg-gradient-to-l from-royal-500/20 to-royal-500/5 py-2 px-4 text-center">
+              <span class="text-2xl font-black text-royal-300">6,500</span>
+              <span class="text-xs font-bold text-amber-100/80 mr-1">جنيه</span>
+            </div>
+
+            <button type="button" onclick="chooseMainPackage('package-2')" class="w-full py-3 px-4 rounded-xl font-black text-sm cursor-pointer transition gold-btn">
+              اختر باقة PACKAGE 2
+            </button>
+          </div>
+        </div>
+      
+        <div data-pkg-card="engagement-katb-ktab" class="luxury-card rounded-3xl p-6 sm:p-7 relative flex flex-col justify-between ">
+          
+
+          <div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-royal-300 text-center tracking-wide mb-4 ">
+              ENGAGEMENT OR KATB KTAB
+            </h3>
+
+            <ul dir="ltr" class="text-left mb-6">
+              
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Session</span>
+              <span class="text-xs font-bold text-royal-300">(By Mn3m)</span>
+            </li>
+          
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Party Covering</span>
+              <span class="text-xs font-bold text-royal-300">(By Team)</span>
+            </li>
+          
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Album 30×45</span>
+              
+            </li>
+          
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Flash Memory</span>
+              
+            </li>
+          
+            </ul>
+          </div>
+
+          <div class="space-y-3">
+            <div class="rounded-full border border-royal-400/70 bg-gradient-to-l from-royal-500/20 to-royal-500/5 py-2 px-4 text-center">
+              <span class="text-2xl font-black text-royal-300">5,000</span>
+              <span class="text-xs font-bold text-amber-100/80 mr-1">جنيه</span>
+            </div>
+
+            <button type="button" onclick="chooseMainPackage('engagement-katb-ktab')" class="w-full py-3 px-4 rounded-xl font-black text-sm cursor-pointer transition gold-btn">
+              اختر باقة ENGAGEMENT OR KATB KTAB
+            </button>
+          </div>
+        </div>
+      
+        <div data-pkg-card="package-1" class="luxury-card rounded-3xl p-6 sm:p-7 relative flex flex-col justify-between selected-pkg">
+          
+
+          <div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-royal-300 text-center tracking-wide mb-4 ">
+              PACKAGE 1
+            </h3>
+
+            <ul dir="ltr" class="text-left mb-6">
+              
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Wedding Session</span>
+              <span class="text-xs font-bold text-royal-300">(By Mn3m)</span>
+            </li>
+          
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Album 30×45</span>
+              
+            </li>
+          
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Wall Frame 50×70</span>
+              
+            </li>
+          
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>Flash Memory</span>
+              
+            </li>
+          
+            </ul>
+          </div>
+
+          <div class="space-y-3">
+            <div class="rounded-full border border-royal-400/70 bg-gradient-to-l from-royal-500/20 to-royal-500/5 py-2 px-4 text-center">
+              <span class="text-2xl font-black text-royal-300">4,500</span>
+              <span class="text-xs font-bold text-amber-100/80 mr-1">جنيه</span>
+            </div>
+
+            <button type="button" onclick="chooseMainPackage('package-1')" class="w-full py-3 px-4 rounded-xl font-black text-sm cursor-pointer transition bg-emerald-500 text-white shadow-lg shadow-emerald-500/25">
+              ✓ الباقة مختارة حالياً
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Individual & Add-on Services -->
+    <section id="addons-section" class="space-y-6 scroll-mt-6">
+      <div class="text-center space-y-1.5">
+        <span class="text-xs font-extrabold tracking-widest text-royal-400 uppercase">CUSTOM &amp; ADD-ONS</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-royal-300">خدمات فردية وإضافات اختيارية</h2>
+        <p class="text-xs sm:text-sm text-amber-100/75">
+          يمكنك اختيار خدمات منفصلة أو إضافتها فوق باقتك الأساسية — يُضاف السعر تلقائياً إلى الإجمالي
+        </p>
+      </div>
+
+      <div id="addonsGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="luxury-card rounded-3xl p-5 sm:p-6 space-y-4">
+            <h3 class="font-serif text-xl font-extrabold text-royal-300 text-center border-b border-royal-500/25 pb-3 tracking-wider">
+              SOFT COPY
+            </h3>
+            <div class="space-y-2.5">
+              
+              <label dir="ltr" class="flex items-center justify-between gap-3 p-3 rounded-xl bg-burgundy-950/75 hover:bg-royal-500/15 border border-royal-500/20 cursor-pointer transition">
+                <span class="flex items-center gap-2.5 text-left text-xs sm:text-sm text-amber-50 font-semibold">
+                  <input type="checkbox" data-addon-id="sc-wedding" class="w-4 h-4 accent-amber-400 rounded cursor-pointer shrink-0">
+                  <span>Wedding Session</span>
+                </span>
+                <span class="text-xs sm:text-sm font-black text-royal-300 whitespace-nowrap">
+                  3,500 EGP
+                </span>
+              </label>
+            
+              <label dir="ltr" class="flex items-center justify-between gap-3 p-3 rounded-xl bg-burgundy-950/75 hover:bg-royal-500/15 border border-royal-500/20 cursor-pointer transition">
+                <span class="flex items-center gap-2.5 text-left text-xs sm:text-sm text-amber-50 font-semibold">
+                  <input type="checkbox" data-addon-id="sc-engagement" class="w-4 h-4 accent-amber-400 rounded cursor-pointer shrink-0">
+                  <span>Engagement &amp; Katb Ktab session</span>
+                </span>
+                <span class="text-xs sm:text-sm font-black text-royal-300 whitespace-nowrap">
+                  3,000 EGP
+                </span>
+              </label>
+            
+              <label dir="ltr" class="flex items-center justify-between gap-3 p-3 rounded-xl bg-burgundy-950/75 hover:bg-royal-500/15 border border-royal-500/20 cursor-pointer transition">
+                <span class="flex items-center gap-2.5 text-left text-xs sm:text-sm text-amber-50 font-semibold">
+                  <input type="checkbox" data-addon-id="sc-casual" class="w-4 h-4 accent-amber-400 rounded cursor-pointer shrink-0">
+                  <span>Casual session</span>
+                </span>
+                <span class="text-xs sm:text-sm font-black text-royal-300 whitespace-nowrap">
+                  2,500 EGP
+                </span>
+              </label>
+            
+              <label dir="ltr" class="flex items-center justify-between gap-3 p-3 rounded-xl bg-burgundy-950/75 hover:bg-royal-500/15 border border-royal-500/20 cursor-pointer transition">
+                <span class="flex items-center gap-2.5 text-left text-xs sm:text-sm text-amber-50 font-semibold">
+                  <input type="checkbox" data-addon-id="sc-party" class="w-4 h-4 accent-amber-400 rounded cursor-pointer shrink-0">
+                  <span>Party covering</span>
+                </span>
+                <span class="text-xs sm:text-sm font-black text-royal-300 whitespace-nowrap">
+                  2,000 EGP
+                </span>
+              </label>
+            
+              <label dir="ltr" class="flex items-center justify-between gap-3 p-3 rounded-xl bg-burgundy-950/75 hover:bg-royal-500/15 border border-royal-500/20 cursor-pointer transition">
+                <span class="flex items-center gap-2.5 text-left text-xs sm:text-sm text-amber-50 font-semibold">
+                  <input type="checkbox" data-addon-id="sc-prep" class="w-4 h-4 accent-amber-400 rounded cursor-pointer shrink-0">
+                  <span>Preparation</span>
+                </span>
+                <span class="text-xs sm:text-sm font-black text-royal-300 whitespace-nowrap">
+                  2,000 EGP
+                </span>
+              </label>
+            
+            </div>
+          </div>
+        
+          <div class="luxury-card rounded-3xl p-5 sm:p-6 space-y-4">
+            <h3 class="font-serif text-xl font-extrabold text-royal-300 text-center border-b border-royal-500/25 pb-3 tracking-wider">
+              PRINT
+            </h3>
+            <div class="space-y-2.5">
+              
+              <label dir="ltr" class="flex items-center justify-between gap-3 p-3 rounded-xl bg-burgundy-950/75 hover:bg-royal-500/15 border border-royal-500/20 cursor-pointer transition">
+                <span class="flex items-center gap-2.5 text-left text-xs sm:text-sm text-amber-50 font-semibold">
+                  <input type="checkbox" data-addon-id="pr-album-40" class="w-4 h-4 accent-amber-400 rounded cursor-pointer shrink-0">
+                  <span>Album 40×60</span>
+                </span>
+                <span class="text-xs sm:text-sm font-black text-royal-300 whitespace-nowrap">
+                  1,200 EGP
+                </span>
+              </label>
+            
+              <label dir="ltr" class="flex items-center justify-between gap-3 p-3 rounded-xl bg-burgundy-950/75 hover:bg-royal-500/15 border border-royal-500/20 cursor-pointer transition">
+                <span class="flex items-center gap-2.5 text-left text-xs sm:text-sm text-amber-50 font-semibold">
+                  <input type="checkbox" data-addon-id="pr-album-30" class="w-4 h-4 accent-amber-400 rounded cursor-pointer shrink-0">
+                  <span>Album 30×45</span>
+                </span>
+                <span class="text-xs sm:text-sm font-black text-royal-300 whitespace-nowrap">
+                  800 EGP
+                </span>
+              </label>
+            
+              <label dir="ltr" class="flex items-center justify-between gap-3 p-3 rounded-xl bg-burgundy-950/75 hover:bg-royal-500/15 border border-royal-500/20 cursor-pointer transition">
+                <span class="flex items-center gap-2.5 text-left text-xs sm:text-sm text-amber-50 font-semibold">
+                  <input type="checkbox" data-addon-id="pr-wall-50" class="w-4 h-4 accent-amber-400 rounded cursor-pointer shrink-0">
+                  <span>Wallframe 50×70</span>
+                </span>
+                <span class="text-xs sm:text-sm font-black text-royal-300 whitespace-nowrap">
+                  400 EGP
+                </span>
+              </label>
+            
+              <label dir="ltr" class="flex items-center justify-between gap-3 p-3 rounded-xl bg-burgundy-950/75 hover:bg-royal-500/15 border border-royal-500/20 cursor-pointer transition">
+                <span class="flex items-center gap-2.5 text-left text-xs sm:text-sm text-amber-50 font-semibold">
+                  <input type="checkbox" data-addon-id="pr-wall-30" class="w-4 h-4 accent-amber-400 rounded cursor-pointer shrink-0">
+                  <span>Wall frame 30×40</span>
+                </span>
+                <span class="text-xs sm:text-sm font-black text-royal-300 whitespace-nowrap">
+                  200 EGP
+                </span>
+              </label>
+            
+              <label dir="ltr" class="flex items-center justify-between gap-3 p-3 rounded-xl bg-burgundy-950/75 hover:bg-royal-500/15 border border-royal-500/20 cursor-pointer transition">
+                <span class="flex items-center gap-2.5 text-left text-xs sm:text-sm text-amber-50 font-semibold">
+                  <input type="checkbox" data-addon-id="pr-stand-20" class="w-4 h-4 accent-amber-400 rounded cursor-pointer shrink-0">
+                  <span>Stand 20×30</span>
+                </span>
+                <span class="text-xs sm:text-sm font-black text-royal-300 whitespace-nowrap">
+                  100 EGP
+                </span>
+              </label>
+            
+            </div>
+          </div>
+        
+          <div class="luxury-card rounded-3xl p-5 sm:p-6 space-y-4">
+            <h3 class="font-serif text-xl font-extrabold text-royal-300 text-center border-b border-royal-500/25 pb-3 tracking-wider">
+              MEDIA COVERAGE
+            </h3>
+            <div class="space-y-2.5">
+              
+              <label dir="ltr" class="flex items-center justify-between gap-3 p-3 rounded-xl bg-burgundy-950/75 hover:bg-royal-500/15 border border-royal-500/20 cursor-pointer transition">
+                <span class="flex items-center gap-2.5 text-left text-xs sm:text-sm text-amber-50 font-semibold">
+                  <input type="checkbox" data-addon-id="mc-fullday" class="w-4 h-4 accent-amber-400 rounded cursor-pointer shrink-0">
+                  <span>Fullday</span>
+                </span>
+                <span class="text-xs sm:text-sm font-black text-royal-300 whitespace-nowrap">
+                  4,000 EGP
+                </span>
+              </label>
+            
+              <label dir="ltr" class="flex items-center justify-between gap-3 p-3 rounded-xl bg-burgundy-950/75 hover:bg-royal-500/15 border border-royal-500/20 cursor-pointer transition">
+                <span class="flex items-center gap-2.5 text-left text-xs sm:text-sm text-amber-50 font-semibold">
+                  <input type="checkbox" data-addon-id="mc-session-party" class="w-4 h-4 accent-amber-400 rounded cursor-pointer shrink-0">
+                  <span>Session &amp; party</span>
+                </span>
+                <span class="text-xs sm:text-sm font-black text-royal-300 whitespace-nowrap">
+                  2,500 EGP
+                </span>
+              </label>
+            
+              <label dir="ltr" class="flex items-center justify-between gap-3 p-3 rounded-xl bg-burgundy-950/75 hover:bg-royal-500/15 border border-royal-500/20 cursor-pointer transition">
+                <span class="flex items-center gap-2.5 text-left text-xs sm:text-sm text-amber-50 font-semibold">
+                  <input type="checkbox" data-addon-id="mc-session-only" class="w-4 h-4 accent-amber-400 rounded cursor-pointer shrink-0">
+                  <span>Session only</span>
+                </span>
+                <span class="text-xs sm:text-sm font-black text-royal-300 whitespace-nowrap">
+                  1,500 EGP
+                </span>
+              </label>
+            
+            </div>
+          </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Booking Agreement (8 Mandatory Rules) -->
+    <section id="agreement-section" class="rounded-3xl luxury-card p-6 sm:p-8 lg:p-10 scroll-mt-6">
+      <div class="text-center mb-6">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-royal-500/15 border border-royal-500/40 text-royal-300 text-xs font-bold mb-2">
+          شروط وبنود التعاقد
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-royal-300">اتفاقية الحجز — MN3M STUDIO</h2>
+      </div>
+
+      <ol class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm sm:text-base">
+        <li class="flex items-start gap-3 rounded-2xl bg-burgundy-950/75 border border-royal-500/25 p-4">
+          <span class="w-7 h-7 rounded-full bg-royal-500/20 border border-royal-400/50 text-royal-300 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+          <span class="text-amber-50/95">الأسعار لا تشمل رسوم دخول اللوكيشن.</span>
+        </li>
+        <li class="flex items-start gap-3 rounded-2xl bg-burgundy-950/75 border border-royal-500/25 p-4">
+          <span class="w-7 h-7 rounded-full bg-royal-500/20 border border-royal-400/50 text-royal-300 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+          <span class="text-amber-50/95">الحجز يؤكد بدفع ديبوزت <strong class="text-royal-300">1500 جنيه</strong>.</span>
+        </li>
+        <li class="flex items-start gap-3 rounded-2xl bg-burgundy-950/75 border border-royal-500/25 p-4">
+          <span class="w-7 h-7 rounded-full bg-royal-500/20 border border-royal-400/50 text-royal-300 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+          <span class="text-amber-50/95">يتم استلام الصور من <strong class="text-royal-300">14 إلى 21 يوم</strong>.</span>
+        </li>
+        <li class="flex items-start gap-3 rounded-2xl bg-burgundy-950/75 border border-royal-500/25 p-4">
+          <span class="w-7 h-7 rounded-full bg-royal-500/20 border border-royal-400/50 text-royal-300 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+          <span class="text-amber-50/95">غير مسؤولين عن عدم الالتزام بالميعاد المتفق عليه وفي حالة التأخير ويوجد عرسان أخرى سيتم تصوير الملتزم بالميعاد أولاً.</span>
+        </li>
+        <li class="flex items-start gap-3 rounded-2xl bg-burgundy-950/75 border border-royal-500/25 p-4">
+          <span class="w-7 h-7 rounded-full bg-royal-500/20 border border-royal-400/50 text-royal-300 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
+          <span class="text-amber-50/95">يجب استكمال كافة المبلغ المتفق عليه قبل المناسبة بيوم أو يومين.</span>
+        </li>
+        <li class="flex items-start gap-3 rounded-2xl bg-burgundy-950/75 border border-royal-500/25 p-4">
+          <span class="w-7 h-7 rounded-full bg-royal-500/20 border border-royal-400/50 text-royal-300 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">6</span>
+          <span class="text-amber-50/95">يتم التنسيق بين الكلاينت والفوتوغرافر على ميعاد ومكان السيشن ولسنا مسؤولين عن عدم الالتزام.</span>
+        </li>
+        <li class="flex items-start gap-3 rounded-2xl bg-burgundy-950/75 border border-royal-500/25 p-4">
+          <span class="w-7 h-7 rounded-full bg-royal-500/20 border border-royal-400/50 text-royal-300 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">7</span>
+          <span class="text-amber-50/95">يتم إضافة رسوم تبدأ من <strong class="text-royal-300">1000 جنيه</strong> في حالة السفر خارج المنصورة.</span>
+        </li>
+        <li class="flex items-start gap-3 rounded-2xl bg-burgundy-950/75 border border-royal-500/25 p-4">
+          <span class="w-7 h-7 rounded-full bg-royal-500/20 border border-royal-400/50 text-royal-300 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">8</span>
+          <span class="text-amber-50/95">استلام الفلاشة والطباعة يتم فقط من خلال المكتب.</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Section 5: Interactive Booking Form & Instant Summary -->
+    <section id="booking-section" class="rounded-3xl border-2 border-royal-500/60 bg-gradient-to-br from-burgundy-800/90 via-burgundy-900/95 to-burgundy-950 p-6 sm:p-8 lg:p-10 shadow-2xl scroll-mt-6">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="text-xs font-extrabold tracking-widest text-royal-400 uppercase">BOOK YOUR DATE</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-royal-300 mt-1">نموذج تأكيد الحجز</h2>
+        <p class="text-xs sm:text-sm text-amber-100/80 mt-1.5">
+          أكمل بياناتك أدناه وسيتم إرسال طلب الحجز فوراً إلى إدارة الاستوديو لتأكيد الموعد والديبوزت.
+        </p>
+      </div>
+
+      <form id="bookingForm" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start" novalidate="">
+        <!-- Left/Main Inputs (7 cols) -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="clientName" class="block text-sm font-bold text-royal-200 mb-1.5">
+                الاسم بالكامل <span class="text-rose-400">*</span>
+              </label>
+              <input type="text" id="clientName" required="" placeholder="مثال: أحمد محمود" class="w-full rounded-xl bg-burgundy-950/90 border border-royal-500/35 px-4 py-3 text-sm text-white placeholder-amber-200/35 focus:outline-none focus:border-royal-300 focus:ring-2 focus:ring-royal-400/25 transition">
+            </div>
+
+            <div>
+              <label for="clientPhone" class="block text-sm font-bold text-royal-200 mb-1.5">
+                رقم واتساب العميل <span class="text-rose-400">*</span>
+              </label>
+              <input type="tel" id="clientPhone" dir="ltr" required="" placeholder="01012345678" class="w-full rounded-xl bg-burgundy-950/90 border border-royal-500/35 px-4 py-3 text-sm text-left text-white placeholder-amber-200/35 focus:outline-none focus:border-royal-300 focus:ring-2 focus:ring-royal-400/25 transition">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="eventDate" class="block text-sm font-bold text-royal-200 mb-1.5">
+                تاريخ المناسبة <span class="text-rose-400">*</span>
+              </label>
+              <input type="date" id="eventDate" required="" class="w-full rounded-xl bg-burgundy-950/90 border border-royal-500/35 px-4 py-3 text-sm text-white focus:outline-none focus:border-royal-300 focus:ring-2 focus:ring-royal-400/25 transition">
+            </div>
+
+            <div>
+              <label for="eventLocation" class="block text-sm font-bold text-royal-200 mb-1.5">
+                مكان السيشن / المحافظة <span class="text-rose-400">*</span>
+              </label>
+              <input type="text" id="eventLocation" required="" placeholder="مثال: المنصورة - قاعة / لوكيشن ..." class="w-full rounded-xl bg-burgundy-950/90 border border-royal-500/35 px-4 py-3 text-sm text-white placeholder-amber-200/35 focus:outline-none focus:border-royal-300 focus:ring-2 focus:ring-royal-400/25 transition">
+            </div>
+          </div>
+
+          <div>
+            <label for="packageSelect" class="block text-sm font-bold text-royal-200 mb-1.5">
+              الباقة الأساسية المختارة
+            </label>
+            <select id="packageSelect" class="w-full rounded-xl bg-burgundy-950/90 border border-royal-500/35 px-4 py-3 text-sm text-white focus:outline-none focus:border-royal-300 focus:ring-2 focus:ring-royal-400/25 transition cursor-pointer"><option value="">-- بدون باقة أساسية (خدمات فردية فقط) --</option><option value="vip-gold">VIP GOLD — 15,000 جنيه</option><option value="vip-silver">VIP SILVER — 12,000 جنيه</option><option value="full-day">FULL DAY — 9,000 جنيه</option><option value="package-2">PACKAGE 2 — 6,500 جنيه</option><option value="engagement-katb-ktab">ENGAGEMENT OR KATB KTAB — 5,000 جنيه</option><option value="package-1">PACKAGE 1 — 4,500 جنيه</option></select>
+          </div>
+
+          <div>
+            <label for="bookingNotes" class="block text-sm font-bold text-royal-200 mb-1.5">
+              ملاحظات إضافية (اختياري)
+            </label>
+            <textarea id="bookingNotes" rows="3" placeholder="اكتب أي تفاصيل إضافية عن توقيت السيشن أو القاعة أو الطلبات الخاصة..." class="w-full rounded-xl bg-burgundy-950/90 border border-royal-500/35 px-4 py-3 text-sm text-white placeholder-amber-200/35 focus:outline-none focus:border-royal-300 focus:ring-2 focus:ring-royal-400/25 transition resize-none"></textarea>
+          </div>
+
+          <!-- Mandatory Agreement Checkbox -->
+          <div class="rounded-2xl bg-burgundy-950/80 border border-royal-500/35 p-4">
+            <label class="flex items-start gap-3 cursor-pointer select-none">
+              <input type="checkbox" id="agreeTerms" required="" class="mt-1 w-5 h-5 rounded accent-amber-400 cursor-pointer shrink-0">
+              <span class="text-xs sm:text-sm font-bold text-amber-50 leading-relaxed">
+                أقر بأنني قرأت <a href="#agreement-section" class="underline text-royal-300 hover:text-royal-200">اتفاقية الحجز (8 بنود)</a> بالكامل وأوافق على جميع الشروط، بما في ذلك تأكيد الحجز بدفع ديبوزت <strong class="text-royal-300">1500 جنيه</strong>.
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Right/Summary Box (5 cols) -->
+        <div class="lg:col-span-5 rounded-3xl bg-burgundy-950/90 border border-royal-500/45 p-6 space-y-5 shadow-xl">
+          <div class="flex items-center justify-between border-b border-royal-500/20 pb-3.5">
+            <h3 class="text-lg font-extrabold text-royal-300">ملخص الحجز والتكلفة</h3>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-royal-500/15 text-royal-300 border border-royal-500/30">
+              MN3M STUDIO
+            </span>
+          </div>
+
+          <div class="space-y-3 text-xs sm:text-sm">
+            <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-royal-500/15">
+              <span class="text-amber-200/70">الباقة الأساسية:</span>
+              <span id="summaryPkgName" class="font-extrabold text-white text-left">PACKAGE 1 (4,500 ج)</span>
+            </div>
+
+            <div class="pb-2.5 border-b border-royal-500/15">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-amber-200/70">الخدمات الإضافية المختارة:</span>
+                <span id="summaryAddonsCount" class="text-xs font-bold text-royal-300">0 خدمات</span>
+              </div>
+              <ul id="summaryAddonsList" class="text-xs text-amber-100/85 space-y-1 pr-2"><li class="text-amber-200/45">لم يتم تحديد خدمات إضافية</li></ul>
+            </div>
+
+            <div class="rounded-2xl bg-gradient-to-l from-royal-500/20 to-royal-500/5 border border-royal-500/40 p-4 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-amber-100/85">الإجمالي التقديري:</span>
+                <span class="text-2xl font-black text-royal-300"><span id="totalPriceDisplay">4,500</span> <small class="text-xs font-bold">جنيه</small></span>
+              </div>
+              <div class="flex items-center justify-between text-xs text-amber-200/80 pt-1 border-t border-royal-500/20">
+                <span>ديبوزت تأكيد الحجز المطلوب:</span>
+                <span class="font-extrabold text-royal-300">1,500 جنيه</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feedback Box -->
+          <div id="bookingFeedback" class="hidden rounded-2xl p-4 text-xs sm:text-sm font-bold leading-relaxed border" role="alert"></div>
+
+          <button type="submit" id="submitBookingBtn" class="w-full py-4 px-6 rounded-2xl gold-btn font-black text-base sm:text-lg shadow-xl flex items-center justify-center gap-2.5 cursor-pointer">
+            <svg id="bookingSpinner" class="w-5 h-5 animate-spin hidden" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <span id="submitBookingLabel">تأكيد الحجز الآن</span>
+          </button>
+
+          <p class="text-[11px] text-center text-amber-200/60 leading-relaxed">
+            بالضغط على "تأكيد الحجز الآن" يتم إرسال تفاصيل حجزك مباشرة لإدارة الاستوديو دون الحاجة لفتح أي تطبيق خارجي.
+          </p>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Luxury Footer with Quick Contact & Hidden Owner Trigger -->
+  <footer class="border-t border-royal-500/25 bg-burgundy-950/95 py-8 px-4 mt-12">
+    <div class="max-w-6xl mx-auto flex flex-col items-center text-center space-y-4">
+      <div class="font-serif text-2xl font-extrabold gold-gradient-text tracking-widest">MN3M STUDIO</div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <a href="https://www.instagram.com/MN3M_STUDIO" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-burgundy-800/90 border border-royal-500/35 text-royal-200 hover:border-royal-300 text-xs sm:text-sm font-bold transition">
+          <span>📸</span>
+          <span>Instagram: MN3M_STUDIO</span>
+        </a>
+
+        <a href="https://www.facebook.com/MN3M_STUDIO" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-burgundy-800/90 border border-royal-500/35 text-royal-200 hover:border-royal-300 text-xs sm:text-sm font-bold transition">
+          <span>📘</span>
+          <span>Facebook: MN3M_STUDIO</span>
+        </a>
+
+        <a href="tel:01032880157" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-burgundy-800/90 border border-royal-500/35 text-royal-200 hover:border-royal-300 text-xs sm:text-sm font-bold transition">
+          <span>📞</span>
+          <span dir="ltr">01032880157</span>
+        </a>
+      </div>
+
+      <p class="text-xs text-amber-200/60">
+        جميع الحقوق محفوظة © <span id="footerYear">2026</span> MN3M STUDIO PHOTOGRAPHER
+      </p>
+
+      <!-- Secret Owner Trigger (3 rapid clicks) -->
+      
+    </div>
+  </footer>
+
+  <!-- Secret Owner Control Panel Modal (Removed/Hidden in Client Locked Export) -->
+  
+
+  <script>
+    /* =========================================================================
+       BAKED CONFIGURATION (Automatically populated when exporting client file)
+       ========================================================================= */
+    const BAKED_CONFIG = {
+      phone: "201039846484",
+      instanceId: "instance198567",
+      token: "gluaxi2g5e9bgmnl",
+      pin: "1234",
+      clientLockedMode: true
+    };
+
+    const STORAGE_KEYS = {
+      CONFIG: "mn3m_studio_owner_cfg_v3",
+      BOOKINGS: "mn3m_studio_bookings_v3"
+    };
+
+    /* =========================================================================
+       EXACT STUDIO PACKAGES & ADD-ONS CATALOG
+       ========================================================================= */
+    const VIP_PACKAGES = [
+      {
+        id: "vip-gold",
+        title: "VIP GOLD",
+        badge: "الأكثر فخامة ★ VIP GOLD",
+        price: 15000,
+        items: [
+          { text: "Wedding Session", tag: "(By Mn3m)" },
+          { text: "Party Covering", tag: "(By Mn3m)" },
+          { text: "Preparation", tag: "(By Mn3m)" },
+          { text: "Videographer", tag: "(By Camera)" },
+          { text: "Full Day", tag: "(Session - Party - Preparation)" },
+          { divider: "PRINT & DELIVERY" },
+          { text: "Album 40×60" },
+          { text: "Wall Frame 50×70" },
+          { text: "Flash Memory" }
+        ]
+      },
+      {
+        id: "vip-silver",
+        title: "VIP SILVER",
+        badge: "مميزة ★ VIP SILVER",
+        price: 12000,
+        items: [
+          { text: "Wedding Session", tag: "(By Mn3m)" },
+          { text: "Party Covering", tag: "(By Mn3m)" },
+          { text: "Media Coverage", tag: "(By iPhone)" },
+          { text: "Full Day", tag: "(Session - Party - Preparation)" },
+          { divider: "PRINT & DELIVERY" },
+          { text: "Album 40×60" },
+          { text: "Wall Frame 50×70" },
+          { text: "Flash Memory" }
+        ]
+      }
+    ];
+
+    const STANDARD_PACKAGES = [
+      {
+        id: "full-day",
+        title: "FULL DAY",
+        price: 9000,
+        items: [
+          { text: "Preparation", tag: "(By Mn3m)" },
+          { text: "Wedding Session", tag: "(By Mn3m)" },
+          { text: "Party Covering", tag: "(By Team)" },
+          { text: "Album 30×45" },
+          { text: "Wall Frame 50×70" },
+          { text: "Flash Memory" }
+        ]
+      },
+      {
+        id: "package-2",
+        title: "PACKAGE 2",
+        price: 6500,
+        items: [
+          { text: "Wedding Session", tag: "(By Mn3m)" },
+          { text: "Party Covering", tag: "(By Team)" },
+          { text: "Album 30×45" },
+          { text: "Wall Frame 50×70" },
+          { text: "Flash Memory" }
+        ]
+      },
+      {
+        id: "engagement-katb-ktab",
+        title: "ENGAGEMENT OR KATB KTAB",
+        price: 5000,
+        items: [
+          { text: "Session", tag: "(By Mn3m)" },
+          { text: "Party Covering", tag: "(By Team)" },
+          { text: "Album 30×45" },
+          { text: "Flash Memory" }
+        ]
+      },
+      {
+        id: "package-1",
+        title: "PACKAGE 1",
+        price: 4500,
+        items: [
+          { text: "Wedding Session", tag: "(By Mn3m)" },
+          { text: "Album 30×45" },
+          { text: "Wall Frame 50×70" },
+          { text: "Flash Memory" }
+        ]
+      }
+    ];
+
+    const ALL_MAIN_PACKAGES = [...VIP_PACKAGES, ...STANDARD_PACKAGES];
+
+    const ADDON_CATEGORIES = [
+      {
+        title: "SOFT COPY",
+        items: [
+          { id: "sc-wedding", label: "Wedding Session", price: 3500 },
+          { id: "sc-engagement", label: "Engagement & Katb Ktab session", price: 3000 },
+          { id: "sc-casual", label: "Casual session", price: 2500 },
+          { id: "sc-party", label: "Party covering", price: 2000 },
+          { id: "sc-prep", label: "Preparation", price: 2000 }
+        ]
+      },
+      {
+        title: "PRINT",
+        items: [
+          { id: "pr-album-40", label: "Album 40×60", price: 1200 },
+          { id: "pr-album-30", label: "Album 30×45", price: 800 },
+          { id: "pr-wall-50", label: "Wallframe 50×70", price: 400 },
+          { id: "pr-wall-30", label: "Wall frame 30×40", price: 200 },
+          { id: "pr-stand-20", label: "Stand 20×30", price: 100 }
+        ]
+      },
+      {
+        title: "MEDIA COVERAGE",
+        items: [
+          { id: "mc-fullday", label: "Fullday", price: 4000 },
+          { id: "mc-session-party", label: "Session & party", price: 2500 },
+          { id: "mc-session-only", label: "Session only", price: 1500 }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       STATE & CONFIG HELPERS
+       ========================================================================= */
+    let selectedMainPkgId = "";
+    const selectedAddonIds = new Set();
+
+    function getActiveConfig() {
+      if (BAKED_CONFIG.clientLockedMode && BAKED_CONFIG.instanceId && BAKED_CONFIG.token) {
+        return BAKED_CONFIG;
+      }
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.CONFIG) || "{}");
+        return {
+          phone: (saved.phone || BAKED_CONFIG.phone || "201039846484").trim(),
+          instanceId: (saved.instanceId || BAKED_CONFIG.instanceId || "").trim(),
+          token: (saved.token || BAKED_CONFIG.token || "").trim(),
+          pin: (saved.pin || BAKED_CONFIG.pin || "1234").trim(),
+          clientLockedMode: Boolean(BAKED_CONFIG.clientLockedMode)
+        };
+      } catch (_) {
+        return { ...BAKED_CONFIG };
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /* =========================================================================
+       RENDER PACKAGES & ADD-ONS
+       ========================================================================= */
+    function buildPackageCardHtml(pkg, isVip) {
+      const isSelected = selectedMainPkgId === pkg.id;
+      const itemsHtml = pkg.items
+        .map((item) => {
+          if (item.divider) {
+            return `<li class="pt-2 pb-1 text-[11px] font-extrabold tracking-widest text-royal-400 uppercase border-none">${escapeHtml(item.divider)}</li>`;
+          }
+          return `
+            <li class="flex items-center gap-2 py-1.5 border-b border-royal-500/15 last:border-none text-sm text-amber-50/95">
+              <span class="text-royal-400 text-xs">✦</span>
+              <span>${escapeHtml(item.text)}</span>
+              ${item.tag ? `<span class="text-xs font-bold text-royal-300">${escapeHtml(item.tag)}</span>` : ""}
+            </li>
+          `;
+        })
+        .join("");
+
+      return `
+        <div
+          data-pkg-card="${escapeHtml(pkg.id)}"
+          class="luxury-card rounded-3xl p-6 sm:p-7 relative flex flex-col justify-between ${isSelected ? "selected-pkg" : ""}"
+        >
+          ${
+            pkg.badge
+              ? `<span class="absolute -top-3.5 left-6 px-3.5 py-1 rounded-full gold-btn text-xs font-black shadow-lg">${escapeHtml(pkg.badge)}</span>`
+              : ""
+          }
+
+          <div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-royal-300 text-center tracking-wide mb-4 ${isVip ? "mt-1" : ""}">
+              ${escapeHtml(pkg.title)}
+            </h3>
+
+            <ul dir="ltr" class="text-left mb-6">
+              ${itemsHtml}
+            </ul>
+          </div>
+
+          <div class="space-y-3">
+            <div class="rounded-full border border-royal-400/70 bg-gradient-to-l from-royal-500/20 to-royal-500/5 py-2 px-4 text-center">
+              <span class="text-2xl font-black text-royal-300">${pkg.price.toLocaleString("en-US")}</span>
+              <span class="text-xs font-bold text-amber-100/80 mr-1">جنيه</span>
+            </div>
+
+            <button
+              type="button"
+              onclick="chooseMainPackage('${escapeHtml(pkg.id)}')"
+              class="w-full py-3 px-4 rounded-xl font-black text-sm cursor-pointer transition ${
+                isSelected
+                  ? "bg-emerald-500 text-white shadow-lg shadow-emerald-500/25"
+                  : "gold-btn"
+              }"
+            >
+              ${isSelected ? "✓ الباقة مختارة حالياً" : `اختر باقة ${escapeHtml(pkg.title)}`}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAllPackages() {
+      document.getElementById("vipPackagesGrid").innerHTML = VIP_PACKAGES.map((p) =>
+        buildPackageCardHtml(p, true)
+      ).join("");
+
+      document.getElementById("standardPackagesGrid").innerHTML = STANDARD_PACKAGES.map((p) =>
+        buildPackageCardHtml(p, false)
+      ).join("");
+    }
+
+    function renderPackageSelectOptions() {
+      const selectEl = document.getElementById("packageSelect");
+      const options = [
+        `<option value="">-- بدون باقة أساسية (خدمات فردية فقط) --</option>`,
+        ...ALL_MAIN_PACKAGES.map(
+          (p) =>
+            `<option value="${escapeHtml(p.id)}">${escapeHtml(p.title)} — ${p.price.toLocaleString("en-US")} جنيه</option>`
+        )
+      ];
+      selectEl.innerHTML = options.join("");
+      selectEl.value = selectedMainPkgId;
+    }
+
+    function renderAddons() {
+      const addonsGrid = document.getElementById("addonsGrid");
+      addonsGrid.innerHTML = ADDON_CATEGORIES.map((cat) => {
+        const listHtml = cat.items
+          .map((item) => {
+            const checked = selectedAddonIds.has(item.id) ? "checked" : "";
+            return `
+              <label
+                dir="ltr"
+                class="flex items-center justify-between gap-3 p-3 rounded-xl bg-burgundy-950/75 hover:bg-royal-500/15 border border-royal-500/20 cursor-pointer transition"
+              >
+                <span class="flex items-center gap-2.5 text-left text-xs sm:text-sm text-amber-50 font-semibold">
+                  <input
+                    type="checkbox"
+                    data-addon-id="${escapeHtml(item.id)}"
+                    ${checked}
+                    class="w-4 h-4 accent-amber-400 rounded cursor-pointer shrink-0"
+                  />
+                  <span>${escapeHtml(item.label)}</span>
+                </span>
+                <span class="text-xs sm:text-sm font-black text-royal-300 whitespace-nowrap">
+                  ${item.price.toLocaleString("en-US")} EGP
+                </span>
+              </label>
+            `;
+          })
+          .join("");
+
+        return `
+          <div class="luxury-card rounded-3xl p-5 sm:p-6 space-y-4">
+            <h3 class="font-serif text-xl font-extrabold text-royal-300 text-center border-b border-royal-500/25 pb-3 tracking-wider">
+              ${escapeHtml(cat.title)}
+            </h3>
+            <div class="space-y-2.5">
+              ${listHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      addonsGrid.querySelectorAll("input[data-addon-id]").forEach((chk) => {
+        chk.addEventListener("change", (e) => {
+          const id = e.target.getAttribute("data-addon-id");
+          if (e.target.checked) {
+            selectedAddonIds.add(id);
+          } else {
+            selectedAddonIds.delete(id);
+          }
+          updateBookingSummary();
+        });
+      });
+    }
+
+    function chooseMainPackage(pkgId) {
+      selectedMainPkgId = pkgId;
+      document.getElementById("packageSelect").value = pkgId;
+      renderAllPackages();
+      updateBookingSummary();
+      document.getElementById("booking-section").scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.getElementById("packageSelect").addEventListener("change", (e) => {
+      selectedMainPkgId = e.target.value;
+      renderAllPackages();
+      updateBookingSummary();
+    });
+
+    /* =========================================================================
+       CALCULATE TOTAL & UPDATE LIVE SUMMARY
+       ========================================================================= */
+    function getSelectedDetails() {
+      const mainPkg = ALL_MAIN_PACKAGES.find((p) => p.id === selectedMainPkgId) || null;
+      const chosenAddons = [];
+      ADDON_CATEGORIES.forEach((cat) => {
+        cat.items.forEach((item) => {
+          if (selectedAddonIds.has(item.id)) {
+            chosenAddons.push({ ...item, category: cat.title });
+          }
+        });
+      });
+
+      const addonsSum = chosenAddons.reduce((acc, cur) => acc + cur.price, 0);
+      const total = (mainPkg ? mainPkg.price : 0) + addonsSum;
+      return { mainPkg, chosenAddons, total };
+    }
+
+    function updateBookingSummary() {
+      const { mainPkg, chosenAddons, total } = getSelectedDetails();
+
+      document.getElementById("summaryPkgName").textContent = mainPkg
+        ? `${mainPkg.title} (${mainPkg.price.toLocaleString("en-US")} ج)`
+        : "بدون باقة أساسية";
+
+      document.getElementById("summaryAddonsCount").textContent = `${chosenAddons.length} خدمات`;
+
+      const listEl = document.getElementById("summaryAddonsList");
+      if (chosenAddons.length === 0) {
+        listEl.innerHTML = `<li class="text-amber-200/45">لم يتم تحديد خدمات إضافية</li>`;
+      } else {
+        listEl.innerHTML = chosenAddons
+          .map(
+            (a) =>
+              `<li class="flex justify-between"><span>• ${escapeHtml(a.category)}: ${escapeHtml(a.label)}</span><span class="text-royal-300 font-bold">${a.price} ج</span></li>`
+          )
+          .join("");
+      }
+
+      document.getElementById("totalPriceDisplay").textContent = total.toLocaleString("en-US");
+    }
+
+    /* =========================================================================
+       ULTRAMSG BACKGROUND SENDER & BOOKING SUBMISSION
+       ========================================================================= */
+    async function sendUltraMsgWhatsApp(instanceId, token, toPhone, messageBody) {
+      const cleanInstance = encodeURIComponent(instanceId.trim());
+      const cleanTo = toPhone.replace(/[^0-9]/g, "") || "201039846484";
+      const url = `https://api.ultramsg.com/${cleanInstance}/messages/chat`;
+
+      const params = new URLSearchParams();
+      params.append("token", token.trim());
+      params.append("to", cleanTo);
+      params.append("body", messageBody);
+
+      const response = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+        },
+        body: params.toString()
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP Error ${response.status}`);
+      }
+      return await response.json();
+    }
+
+    function saveBookingLocally(record) {
+      try {
+        const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.BOOKINGS) || "[]");
+        list.unshift(record);
+        localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(list));
+      } catch (_) {}
+    }
+
+    function showBookingAlert(type, htmlMessage) {
+      const box = document.getElementById("bookingFeedback");
+      box.classList.remove("hidden");
+      if (type === "success") {
+        box.className = "rounded-2xl p-4 text-xs sm:text-sm font-bold leading-relaxed border bg-emerald-950/80 border-emerald-500 text-emerald-200";
+      } else {
+        box.className = "rounded-2xl p-4 text-xs sm:text-sm font-bold leading-relaxed border bg-rose-950/80 border-rose-500 text-rose-200";
+      }
+      box.innerHTML = htmlMessage;
+    }
+
+    document.getElementById("bookingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const clientName = document.getElementById("clientName").value.trim();
+      const clientPhone = document.getElementById("clientPhone").value.trim();
+      const eventDate = document.getElementById("eventDate").value;
+      const eventLocation = document.getElementById("eventLocation").value.trim();
+      const notes = document.getElementById("bookingNotes").value.trim();
+      const agreed = document.getElementById("agreeTerms").checked;
+      const { mainPkg, chosenAddons, total } = getSelectedDetails();
+
+      if (!clientName || !clientPhone || !eventDate || !eventLocation) {
+        showBookingAlert("error", "يرجى إدخال جميع البيانات الأساسية المطلوبة (الاسم، رقم الواتساب، تاريخ المناسبة، ومكان السيشن).");
+        return;
+      }
+
+      if (total === 0) {
+        showBookingAlert("error", "يرجى اختيار باقة أساسية أو خدمة فردية واحدة على الأقل قبل تأكيد الحجز.");
+        return;
+      }
+
+      if (!agreed) {
+        showBookingAlert("error", "يجب الموافقة على بنود اتفاقية الحجز (ديبوزت التأكيد 1500 جنيه) لإتمام الطلب.");
+        return;
+      }
+
+      const cfg = getActiveConfig();
+      if (!cfg.instanceId || !cfg.token) {
+        showBookingAlert(
+          "error",
+          "تنبيه: لم يتم ربط بيانات UltraMsg بعد من لوحة المالك. يرجى ضبط الإعدادات وتصدير نسخة الزبائن أولاً."
+        );
+        return;
+      }
+
+      const addonsLines = chosenAddons.map(
+        (a) => `   • ${a.category}: ${a.label} (${a.price} ج)`
+      );
+
+      const whatsappMessage = [
+        "📸 *حجز جديد — MN3M STUDIO*",
+        "━━━━━━━━━━━━━━━━━━━━",
+        `👤 *الاسم:* ${clientName}`,
+        `📱 *رقم العميل:* ${clientPhone}`,
+        `📅 *تاريخ المناسبة:* ${eventDate}`,
+        `📍 *مكان السيشن:* ${eventLocation}`,
+        `💎 *الباقة:* ${mainPkg ? `${mainPkg.title} (${mainPkg.price} ج)` : "خدمات فردية فقط"}`,
+        addonsLines.length ? `✨ *الخدمات الإضافية:*\n${addonsLines.join("\n")}` : "",
+        `💰 *الإجمالي:* ${total.toLocaleString("en-US")} جنيه (ديبوزت التأكيد: 1500 جنيه)`,
+        notes ? `📝 *ملاحظات:* ${notes}` : "",
+        "✅ *تمت الموافقة على اتفاقية الحجز*"
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      const submitBtn = document.getElementById("submitBookingBtn");
+      const spinner = document.getElementById("bookingSpinner");
+      const label = document.getElementById("submitBookingLabel");
+
+      submitBtn.disabled = true;
+      spinner.classList.remove("hidden");
+      label.textContent = "جاري تأكيد الحجز وإرسال البيانات...";
+
+      try {
+        const res = await sendUltraMsgWhatsApp(cfg.instanceId, cfg.token, cfg.phone, whatsappMessage);
+        if (res && (res.sent === "true" || res.sent === true || res.id)) {
+          saveBookingLocally({
+            id: "MN3M-" + Date.now().toString().slice(-5),
+            createdAt: new Date().toLocaleString("ar-EG"),
+            clientName,
+            clientPhone,
+            eventDate,
+            eventLocation,
+            packageTitle: mainPkg ? mainPkg.title : "خدمات فردية",
+            total
+          });
+
+          showBookingAlert(
+            "success",
+            "✅ تم تأكيد طلب الحجز وإرساله بنجاح إلى إدارة <strong>MN3M STUDIO</strong>! سنتواصل معك قريباً لتأكيد الديبوزت (1500 جنيه)."
+          );
+
+          document.getElementById("bookingForm").reset();
+          selectedMainPkgId = "";
+          selectedAddonIds.clear();
+          renderAllPackages();
+          renderAddons();
+          updateBookingSummary();
+        } else {
+          throw new Error(res?.error || "فشل الإرسال");
+        }
+      } catch (err) {
+        showBookingAlert(
+          "error",
+          "تعذر إرسال الحجز حالياً بسبب اتصال الشبكة أو إعدادات الربط. يمكنك التواصل مباشرة على 01032880157."
+        );
+      } finally {
+        submitBtn.disabled = false;
+        spinner.classList.add("hidden");
+        label.textContent = "تأكيد الحجز الآن";
+      }
+    });
+
+    /* =========================================================================
+       SECRET OWNER MODAL (3 CLICKS) + CLIENT LOCKED EXPORT
+       ========================================================================= */
+    const ownerModal = document.getElementById("ownerModal");
+    const secretTrigger = document.getElementById("secretOwnerTrigger");
+
+    // In client locked mode, remove the trigger completely from the DOM
+    if (BAKED_CONFIG.clientLockedMode && secretTrigger) {
+      secretTrigger.remove();
+    } else if (secretTrigger) {
+      let clicks = 0;
+      let timer = null;
+      secretTrigger.addEventListener("click", () => {
+        clicks++;
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          clicks = 0;
+        }, 1200);
+
+        if (clicks >= 3) {
+          clicks = 0;
+          openOwnerModal();
+        }
+      });
+    }
+
+    function openOwnerModal() {
+      document.getElementById("ownerPinStep").classList.remove("hidden");
+      document.getElementById("ownerDashboardStep").classList.add("hidden");
+      document.getElementById("ownerPinInput").value = "";
+      document.getElementById("pinErrorMsg").classList.add("hidden");
+      ownerModal.classList.remove("hidden");
+      ownerModal.classList.add("flex");
+    }
+
+    function closeOwnerModal() {
+      ownerModal.classList.add("hidden");
+      ownerModal.classList.remove("flex");
+    }
+
+    document.getElementById("closeOwnerModalBtn").addEventListener("click", closeOwnerModal);
+    ownerModal.addEventListener("click", (e) => {
+      if (e.target === ownerModal) closeOwnerModal();
+    });
+
+    document.getElementById("verifyOwnerPinBtn").addEventListener("click", () => {
+      const cfg = getActiveConfig();
+      const entered = document.getElementById("ownerPinInput").value.trim();
+      const errEl = document.getElementById("pinErrorMsg");
+
+      if (entered === cfg.pin) {
+        errEl.classList.add("hidden");
+        document.getElementById("ownerPinStep").classList.add("hidden");
+        document.getElementById("ownerDashboardStep").classList.remove("hidden");
+
+        document.getElementById("cfgStudioPhone").value = cfg.phone || "201039846484";
+        document.getElementById("cfgInstanceId").value = cfg.instanceId || "";
+        document.getElementById("cfgToken").value = cfg.token || "";
+        document.getElementById("cfgOwnerPin").value = cfg.pin || "1234";
+        renderOwnerBookings();
+      } else {
+        errEl.textContent = "رمز المرور غير صحيح!";
+        errEl.classList.remove("hidden");
+      }
+    });
+
+    // Owner Tabs
+    const tabSettingsBtn = document.getElementById("tabSettingsBtn");
+    const tabBookingsBtn = document.getElementById("tabBookingsBtn");
+    const panelSettings = document.getElementById("panelSettings");
+    const panelBookings = document.getElementById("panelBookings");
+
+    tabSettingsBtn.addEventListener("click", () => {
+      panelSettings.classList.remove("hidden");
+      panelBookings.classList.add("hidden");
+      tabSettingsBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold gold-btn cursor-pointer";
+      tabBookingsBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-burgundy-950 text-royal-200 border border-royal-500/30 cursor-pointer";
+    });
+
+    tabBookingsBtn.addEventListener("click", () => {
+      panelBookings.classList.remove("hidden");
+      panelSettings.classList.add("hidden");
+      tabBookingsBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold gold-btn cursor-pointer";
+      tabSettingsBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-burgundy-950 text-royal-200 border border-royal-500/30 cursor-pointer";
+      renderOwnerBookings();
+    });
+
+    function showOwnerFeedback(type, text) {
+      const el = document.getElementById("ownerActionFeedback");
+      el.classList.remove("hidden");
+      el.className =
+        type === "success"
+          ? "rounded-xl p-3 text-xs font-bold border bg-emerald-950/80 border-emerald-500 text-emerald-200"
+          : "rounded-xl p-3 text-xs font-bold border bg-rose-950/80 border-rose-500 text-rose-200";
+      el.textContent = text;
+    }
+
+    document.getElementById("saveOwnerCfgBtn").addEventListener("click", () => {
+      const payload = {
+        phone: document.getElementById("cfgStudioPhone").value.trim() || "201039846484",
+        instanceId: document.getElementById("cfgInstanceId").value.trim(),
+        token: document.getElementById("cfgToken").value.trim(),
+        pin: document.getElementById("cfgOwnerPin").value.trim() || "1234"
+      };
+      localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(payload));
+      showOwnerFeedback("success", "✅ تم حفظ إعدادات UltraMsg بنجاح على هذا المتصفح.");
+    });
+
+    document.getElementById("testUltraMsgBtn").addEventListener("click", async () => {
+      const phone = document.getElementById("cfgStudioPhone").value.trim() || "201039846484";
+      const instanceId = document.getElementById("cfgInstanceId").value.trim();
+      const token = document.getElementById("cfgToken").value.trim();
+
+      if (!instanceId || !token) {
+        showOwnerFeedback("error", "يرجى إدخال Instance ID و Token أولاً.");
+        return;
+      }
+
+      showOwnerFeedback("success", "جاري إرسال رسالة تجربة إلى واتساب...");
+      try {
+        const res = await sendUltraMsgWhatsApp(
+          instanceId,
+          token,
+          phone,
+          "✅ رسالة تجربة من نظام حجز MN3M STUDIO — الربط يعمل بنجاح!"
+        );
+        if (res && (res.sent === "true" || res.sent === true || res.id)) {
+          showOwnerFeedback("success", `✅ وصلت رسالة التجربة بنجاح إلى الرقم ${phone}!`);
+        } else {
+          throw new Error("فشل الإرسال");
+        }
+      } catch (_) {
+        showOwnerFeedback("error", "❌ تعذر الإرسال. تأكد من أن الـ Instance متصل (Connected) وصحة البيانات.");
+      }
+    });
+
+    // Export Locked Client Version (index.html) with Baked-in Credentials & Removed Owner Modal
+    document.getElementById("exportLockedClientBtn").addEventListener("click", () => {
+      const phone = document.getElementById("cfgStudioPhone").value.trim() || "201039846484";
+      const instanceId = document.getElementById("cfgInstanceId").value.trim();
+      const token = document.getElementById("cfgToken").value.trim();
+      const pin = document.getElementById("cfgOwnerPin").value.trim() || "1234";
+
+      if (!instanceId || !token) {
+        showOwnerFeedback("error", "⚠️ أدخل Instance ID و Token أولاً قبل تصدير نسخة الزبائن!");
+        return;
+      }
+
+      // Clone the document safely to remove owner modal & trigger from exported file
+      const clonedDoc = document.documentElement.cloneNode(true);
+      const clonedModal = clonedDoc.querySelector("#ownerModal");
+      if (clonedModal) clonedModal.remove();
+      const clonedTrigger = clonedDoc.querySelector("#secretOwnerTrigger");
+      if (clonedTrigger) clonedTrigger.remove();
+
+      let exportedHtml = "<!DOCTYPE html>\n" + clonedDoc.outerHTML;
+      const configRegex = /const BAKED_CONFIG = \{[\s\S]*?\};/;
+      const lockedConfigCode = `const BAKED_CONFIG = {
+      phone: ${JSON.stringify(phone)},
+      instanceId: ${JSON.stringify(instanceId)},
+      token: ${JSON.stringify(token)},
+      pin: ${JSON.stringify(pin)},
+      clientLockedMode: true
+    };`;
+
+      exportedHtml = exportedHtml.replace(configRegex, lockedConfigCode);
+
+      const blob = new Blob([exportedHtml], { type: "text/html;charset=utf-8" });
+      const downloadLink = document.createElement("a");
+      downloadLink.href = URL.createObjectURL(blob);
+      downloadLink.download = "index.html";
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      document.body.removeChild(downloadLink);
+
+      showOwnerFeedback(
+        "success",
+        "✅ تم تحميل ملف index.html المقفول للزبائن! ارفعه على أي استضافة مجانية وابعت الرابط للزبائن مباشرة."
+      );
+    });
+
+    function renderOwnerBookings() {
+      let list = [];
+      try {
+        list = JSON.parse(localStorage.getItem(STORAGE_KEYS.BOOKINGS) || "[]");
+      } catch (_) {
+        list = [];
+      }
+
+      document.getElementById("ownerBookingsCount").textContent = list.length;
+      const container = document.getElementById("ownerBookingsList");
+
+      if (!list.length) {
+        container.innerHTML = `<div class="rounded-2xl border border-dashed border-royal-500/30 p-6 text-center text-xs text-amber-200/60">لا توجد حجوزات مسجلة على هذا المتصفح بعد.</div>`;
+        return;
+      }
+
+      container.innerHTML = list
+        .map(
+          (b) => `
+          <div class="rounded-2xl bg-burgundy-950 border border-royal-500/25 p-3.5 text-xs space-y-1">
+            <div class="flex items-center justify-between font-extrabold text-royal-300">
+              <span>${escapeHtml(b.clientName)} (${escapeHtml(b.clientPhone)})</span>
+              <span>${Number(b.total || 0).toLocaleString("en-US")} ج</span>
+            </div>
+            <div class="text-amber-100/85">الباقة: <strong>${escapeHtml(b.packageTitle)}</strong> | التاريخ: ${escapeHtml(b.eventDate)}</div>
+            <div class="text-amber-200/60">المكان: ${escapeHtml(b.eventLocation)} — ${escapeHtml(b.createdAt)}</div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    document.getElementById("clearOwnerBookingsBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEYS.BOOKINGS);
+      renderOwnerBookings();
+    });
+
+    /* =========================================================================
+       BOOTSTRAP
+       ========================================================================= */
+    (function init() {
+      document.getElementById("footerYear").textContent = new Date().getFullYear();
+      renderAllPackages();
+      renderPackageSelectOptions();
+      renderAddons();
+      updateBookingSummary();
+    })();
+  </script>
+
+</body></html>
